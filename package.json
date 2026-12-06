@@ -1,0 +1,14 @@
+{
+  "name": "dr-arai-kazbek-cosmetology",
+  "version": "1.0.0",
+  "description": "Full-stack web platform, online booking API, and admin panel for Dr. Arai Kazbek Aesthetic Cosmetology Clinic",
+  "main": "backend/server.js",
+  "scripts": {
+    "postinstall": "npm install --prefix backend",
+    "build": "npm install --prefix backend",
+    "start": "node backend/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

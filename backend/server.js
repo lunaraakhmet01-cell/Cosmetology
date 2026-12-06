@@ -7,13 +7,19 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'arai2026';
-const TOKEN_SECRET = process.env.TOKEN_SECRET || 'dr-arai-kazbek-secret-key-kz-2026';
+const TOKEN_SECRET =
+    process.env.TOKEN_SECRET ||
+    crypto.createHash('sha256').update(`${ADMIN_PASSWORD}:dr-arai-kazbek-session`).digest('hex');
 
 const BOOKINGS_FILE = path.join(__dirname, 'bookings.json');
 const ROOT_DIR = path.join(__dirname, '..');
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '64kb' }));
+
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'ok', uptime: Math.round(process.uptime()) });
+});
 
 function readBookings() {
     if (!fs.existsSync(BOOKINGS_FILE)) return [];
