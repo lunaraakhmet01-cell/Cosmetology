@@ -1,0 +1,6 @@
+node_modules/
+backend/node_modules/
+backend/bookings.json
+.env
+*.log
+.DS_Store
